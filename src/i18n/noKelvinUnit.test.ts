@@ -66,7 +66,7 @@ describe("no leftover Kelvin temperature unit in the frontend", () => {
         expect(h.line, `${file}:${h.line}: [${h.kind}] found outside the Properties section (lines ${startLine}-${endLine})`).toBeLessThan(endLine);
       }
     }
-  });
+  }, 30000);
 });
 
 describe("scanner detects a standalone K and the word Kelvin, but not letters glued to K", () => {

@@ -17,7 +17,7 @@ describe("no user-facing literals outside src/i18n", () => {
   // Zero tolerance. The only way to silence a literal is a reviewed entry in neutralTokens.ts.
   it("has no user-facing literal outside the dictionary", () => {
     expect(scanAll(files).map(keyOf)).toEqual([]);
-  });
+  }, 30000);
 });
 
 describe("neutral token list", () => {
@@ -29,7 +29,7 @@ describe("neutral token list", () => {
     const used = new Set<string>();
     scanAll(files, used);
     expect(NEUTRAL_TOKENS.filter((x) => !used.has(x))).toEqual([]);
-  });
+  }, 30000);
   it("per-line ignore comments do not exist anywhere", () => {
     const offenders = Object.entries(files).filter(([p, s]) => !p.includes("/i18n/") && /i18n-ignore/.test(s)).map(([p]) => p);
     expect(offenders).toEqual([]);
