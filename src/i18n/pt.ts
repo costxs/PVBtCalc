@@ -464,6 +464,7 @@ export const pt: Record<keyof typeof en, string> = {
   "admin.err_remove_self": "Você não pode remover o seu próprio acesso de administrador.",
   "admin.err_remove_fixed": "Este administrador é fixo na configuração do servidor e não pode ser removido.",
   "tour.button": "Tour guiado",
+  "tour.manual": "Manual do usuário (PPTX)",
   "tour.step_of": "Passo {n} de {total}",
   "tour.back": "Voltar",
   "tour.next": "Próximo",

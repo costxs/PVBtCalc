@@ -73,6 +73,14 @@ const Sidebar: React.FC<SidebarProps> = ({ currentTab, setCurrentTab }) => {
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
             {t("tour.button")}
           </button>
+          <a
+            href="/docs/PVBtCalc_manual_v3_EN.pptx"
+            download="PVBtCalc_manual_v3_EN.pptx"
+            style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '9px 10px', textDecoration: 'none', borderLeft: '2px solid transparent', color: 'rgba(238, 241, 244, 0.72)', fontFamily: 'var(--font-heading)', fontSize: '15px', letterSpacing: '0.04em', textTransform: 'uppercase' }}
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+            {t("tour.manual")}
+          </a>
           <button
             type="button"
             onClick={toggleLanguage}

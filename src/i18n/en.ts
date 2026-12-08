@@ -464,6 +464,7 @@ export const en = {
   "admin.err_remove_self": "You cannot remove your own administrator access.",
   "admin.err_remove_fixed": "This administrator is fixed in the server configuration and cannot be removed.",
   "tour.button": "Guided tour",
+  "tour.manual": "User manual (PPTX)",
   "tour.step_of": "Step {n} of {total}",
   "tour.back": "Back",
   "tour.next": "Next",
