@@ -306,3 +306,27 @@
   color: var(--muted);
   font-size: 14px;
 }
+/* Gestao de administradores */
+.adm .admins-manager {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+}
+.adm .admins-form {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.adm .admins-form input {
+  flex: 1;
+  min-width: 220px;
+}
+.adm .notice {
+  color: #047857;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+}

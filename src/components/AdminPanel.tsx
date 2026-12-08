@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useSelector } from "react-redux";
-import { FiActivity, FiCalendar, FiRefreshCw, FiSearch, FiUsers } from "react-icons/fi";
+import { FiActivity, FiCalendar, FiRefreshCw, FiSearch, FiShield, FiUsers } from "react-icons/fi";
 import { RiFileExcel2Line, RiFilePdfLine } from "react-icons/ri";
 import { API_BASE } from "../services/api";
 import { translateIfKey, useT } from "../i18n";
@@ -12,6 +12,7 @@ import {
   type ReportMeta,
   type UserReportItem,
 } from "../tools/adminReport";
+import AdminManager from "./AdminManager";
 import "./AdminPanel.css";
 
 interface Visit {
@@ -48,7 +49,7 @@ export default function AdminPanel() {
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
   const [preset, setPreset] = useState<Preset>("all");
-  const [activeTab, setActiveTab] = useState<"users" | "visits">("users");
+  const [activeTab, setActiveTab] = useState<"users" | "visits" | "admins">("users");
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -269,8 +270,12 @@ export default function AdminPanel() {
               <FiActivity size={14} style={{ marginRight: "6px" }} />
               {t("admin.tab_visits", { n: filteredVisits.length })}
             </button>
+            <button type="button" className={`tab-btn ${activeTab === "admins" ? "active" : ""}`} onClick={() => setActiveTab("admins")}>
+              <FiShield size={14} style={{ marginRight: "6px" }} />
+              {t("admin.tab_admins")}
+            </button>
           </div>
-          <div className="export-actions">
+          {activeTab !== "admins" && <div className="export-actions">
             <button
               type="button"
               className="btn-excel"
@@ -291,11 +296,13 @@ export default function AdminPanel() {
               <RiFilePdfLine size={16} />
               <span>{t("admin.export_pdf")}</span>
             </button>
-          </div>
+          </div>}
         </div>
 
         <div className="card table-wrap">
-          {activeTab === "users" ? (
+          {activeTab === "admins" ? (
+            <AdminManager />
+          ) : activeTab === "users" ? (
             <table>
               <thead>
                 <tr>
