@@ -9,7 +9,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSelector } from "react-redux";
 import type { RootState } from "../redux/store";
 import { API_BASE } from "../services/api";
-import { TOURS } from "../i18n/tourContent";
+import { useT } from "../i18n";
+import { getTours } from "../i18n/tourContent";
 import TourOverlay from "./TourOverlay";
 import { findAnchors } from "./anchors";
 import { TourContext, type TourApi } from "./tourContext";
@@ -36,6 +37,8 @@ const PRIMARY_WAIT_MS = 10000;
 interface Shown { index: number; anchor: string | null; usingFallback: boolean }
 
 export function TourProvider({ children, onChartView, onPrepare }: Props) {
+  const { lang } = useT();
+  const tours = useMemo(() => getTours(lang), [lang]);
   const profileId = useSelector((s: RootState) => s.user.profile?.id ?? null);
   const token = useSelector((s: RootState) => s.user.token);
   const tokenRef = useRef(token);
@@ -74,13 +77,13 @@ export function TourProvider({ children, onChartView, onPrepare }: Props) {
   /* ------------------------------------------------------------ abrir */
   const open = useCallback((track: TourTrack) => {
     direction.current = 1;
-    const first = TOURS[track].steps[0];
-    const view = first.chart ?? TOURS[track].initialChart;
+    const first = tours[track].steps[0];
+    const view = first.chart ?? tours[track].initialChart;
     if (view) onChartView(view);
     setShown(null);
     setIndex(0);
     setActive(track);
-  }, [onChartView]);
+  }, [onChartView, tours]);
 
   const startTour = useCallback((track: TourTrack) => {
     onPrepare(track);
@@ -94,7 +97,7 @@ export function TourProvider({ children, onChartView, onPrepare }: Props) {
   }, [ready, completed, active, open]);
 
   /* ---------------------------------------------------------- navegar */
-  const steps = useMemo(() => (active ? TOURS[active].steps : []), [active]);
+  const steps = useMemo(() => (active ? tours[active].steps : []), [active, tours]);
 
   const finish = useCallback(() => {
     if (!active) return;
